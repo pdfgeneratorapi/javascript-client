@@ -64,7 +64,7 @@ null (empty response body)
 
 ## getTemplateVersion
 
-> InlineObject18 getTemplateVersion(template_id, template_version)
+> InlineObject18 getTemplateVersion(template_id, template_version, opts)
 
 Get template version
 
@@ -82,7 +82,10 @@ JSONWebTokenAuth.accessToken = "YOUR ACCESS TOKEN"
 let apiInstance = new PDFGeneratorAPI.TemplateVersionsApi();
 let template_id = 19375; // Number | Template unique identifier
 let template_version = 56; // Number | Unique ID of the template version.
-apiInstance.getTemplateVersion(template_id, template_version, (error, data, response) => {
+let opts = {
+  'images': "'include'" // String | `omit` replaces every file embedded in the definition with a short marker naming its type and size, such as `[omitted: image/png, 48 KB]`: an image given as a data URI (a component's `value`, a page's `backgroundImage`, an entry of `resources`) and the `backgroundPdf`. The rest of the definition is unchanged. A definition that still carries a marker cannot be saved: read the template with its images to change it, or change it with the template builder. `include`, the default, returns the definition whole. 
+};
+apiInstance.getTemplateVersion(template_id, template_version, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -98,6 +101,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **template_id** | **Number**| Template unique identifier | 
  **template_version** | **Number**| Unique ID of the template version. | 
+ **images** | **String**| &#x60;omit&#x60; replaces every file embedded in the definition with a short marker naming its type and size, such as &#x60;[omitted: image/png, 48 KB]&#x60;: an image given as a data URI (a component&#39;s &#x60;value&#x60;, a page&#39;s &#x60;backgroundImage&#x60;, an entry of &#x60;resources&#x60;) and the &#x60;backgroundPdf&#x60;. The rest of the definition is unchanged. A definition that still carries a marker cannot be saved: read the template with its images to change it, or change it with the template builder. &#x60;include&#x60;, the default, returns the definition whole.  | [optional] [default to &#39;include&#39;]
 
 ### Return type
 

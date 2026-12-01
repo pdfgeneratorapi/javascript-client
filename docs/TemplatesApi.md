@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**getTemplateSchema**](TemplatesApi.md#getTemplateSchema) | **GET** /templates/schema | Get schema
 [**getTemplates**](TemplatesApi.md#getTemplates) | **GET** /templates | Get templates
 [**importTemplate**](TemplatesApi.md#importTemplate) | **POST** /templates/import | Import template
+[**measureText**](TemplatesApi.md#measureText) | **POST** /templates/measure-text | Measure text
 [**openEditor**](TemplatesApi.md#openEditor) | **POST** /templates/{templateId}/editor | Open editor
 [**updateTemplate**](TemplatesApi.md#updateTemplate) | **PUT** /templates/{templateId} | Update template
 [**validateTemplate**](TemplatesApi.md#validateTemplate) | **POST** /templates/validate | Validate template
@@ -171,7 +172,7 @@ null (empty response body)
 
 ## getTemplate
 
-> InlineObject18 getTemplate(template_id)
+> InlineObject18 getTemplate(template_id, opts)
 
 Get template
 
@@ -188,7 +189,10 @@ JSONWebTokenAuth.accessToken = "YOUR ACCESS TOKEN"
 
 let apiInstance = new PDFGeneratorAPI.TemplatesApi();
 let template_id = 19375; // Number | Template unique identifier
-apiInstance.getTemplate(template_id, (error, data, response) => {
+let opts = {
+  'images': "'include'" // String | `omit` replaces every file embedded in the definition with a short marker naming its type and size, such as `[omitted: image/png, 48 KB]`: an image given as a data URI (a component's `value`, a page's `backgroundImage`, an entry of `resources`) and the `backgroundPdf`. The rest of the definition is unchanged. A definition that still carries a marker cannot be saved: read the template with its images to change it, or change it with the template builder. `include`, the default, returns the definition whole. 
+};
+apiInstance.getTemplate(template_id, opts, (error, data, response) => {
   if (error) {
     console.error(error);
   } else {
@@ -203,6 +207,7 @@ apiInstance.getTemplate(template_id, (error, data, response) => {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **template_id** | **Number**| Template unique identifier | 
+ **images** | **String**| &#x60;omit&#x60; replaces every file embedded in the definition with a short marker naming its type and size, such as &#x60;[omitted: image/png, 48 KB]&#x60;: an image given as a data URI (a component&#39;s &#x60;value&#x60;, a page&#39;s &#x60;backgroundImage&#x60;, an entry of &#x60;resources&#x60;) and the &#x60;backgroundPdf&#x60;. The rest of the definition is unchanged. A definition that still carries a marker cannot be saved: read the template with its images to change it, or change it with the template builder. &#x60;include&#x60;, the default, returns the definition whole.  | [optional] [default to &#39;include&#39;]
 
 ### Return type
 
@@ -411,6 +416,55 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**InlineObject18**](InlineObject18.md)
+
+### Authorization
+
+[JSONWebTokenAuth](../README.md#JSONWebTokenAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## measureText
+
+> MeasureText200Response measureText(measure_text_request)
+
+Measure text
+
+Lays out up to 20 texts the way a template&#39;s text components draw them and returns, for each, its width on one line, the lines it breaks into at the given width and its height, so a text box can be sized before the template is rendered. Font sizes are in pixels; widths and heights are in &#x60;unit&#x60;. A text is measured as given: &#x60;{placeholders}&#x60; are not filled in. A text containing HTML is measured for its height only, the height the template&#39;s layout gives it; its &#x60;width&#x60;, &#x60;lines&#x60; and &#x60;line_count&#x60; are &#x60;null&#x60;. 
+
+### Example
+
+```javascript
+import PDFGeneratorAPI from 'pdf-generator-api-client';
+let defaultClient = PDFGeneratorAPI.ApiClient.instance;
+// Configure Bearer (JWT) access token for authorization: JSONWebTokenAuth
+let JSONWebTokenAuth = defaultClient.authentications['JSONWebTokenAuth'];
+JSONWebTokenAuth.accessToken = "YOUR ACCESS TOKEN"
+
+let apiInstance = new PDFGeneratorAPI.TemplatesApi();
+let measure_text_request = new PDFGeneratorAPI.MeasureTextRequest(); // MeasureTextRequest | 
+apiInstance.measureText(measure_text_request, (error, data, response) => {
+  if (error) {
+    console.error(error);
+  } else {
+    console.log('API called successfully. Returned data: ' + data);
+  }
+});
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **measure_text_request** | [**MeasureTextRequest**](MeasureTextRequest.md)|  | 
+
+### Return type
+
+[**MeasureText200Response**](MeasureText200Response.md)
 
 ### Authorization
 

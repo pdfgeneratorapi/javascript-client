@@ -73,6 +73,7 @@ docs/GetFonts200Response.md
 docs/GetFormSchema200Response.md
 docs/GetStatus200Response.md
 docs/GetTemplateLibrary200Response.md
+docs/GetTemplateLibraryItems200Response.md
 docs/GetTemplateSchema200Response.md
 docs/ImportFormBase64.md
 docs/ImportFormRequest.md
@@ -121,6 +122,11 @@ docs/KeyFieldParam.md
 docs/MakeAccessibleBase64.md
 docs/MakeAccessibleRequest.md
 docs/MakeAccessibleUrl.md
+docs/MeasureText200Response.md
+docs/MeasureText200ResponseMeta.md
+docs/MeasureText200ResponseResponseInner.md
+docs/MeasureTextRequest.md
+docs/MeasureTextRequestTextsInner.md
 docs/MetadataParam.md
 docs/MiscApi.md
 docs/OpenEditorRequest.md
@@ -248,6 +254,7 @@ src/model/GetFonts200Response.js
 src/model/GetFormSchema200Response.js
 src/model/GetStatus200Response.js
 src/model/GetTemplateLibrary200Response.js
+src/model/GetTemplateLibraryItems200Response.js
 src/model/GetTemplateSchema200Response.js
 src/model/ImportFormBase64.js
 src/model/ImportFormRequest.js
@@ -296,6 +303,11 @@ src/model/KeyFieldParam.js
 src/model/MakeAccessibleBase64.js
 src/model/MakeAccessibleRequest.js
 src/model/MakeAccessibleUrl.js
+src/model/MeasureText200Response.js
+src/model/MeasureText200ResponseMeta.js
+src/model/MeasureText200ResponseResponseInner.js
+src/model/MeasureTextRequest.js
+src/model/MeasureTextRequestTextsInner.js
 src/model/MetadataParam.js
 src/model/OpenEditorRequest.js
 src/model/OpenEditorRequestData.js
@@ -412,6 +424,7 @@ test/model/GetFonts200Response.spec.js
 test/model/GetFormSchema200Response.spec.js
 test/model/GetStatus200Response.spec.js
 test/model/GetTemplateLibrary200Response.spec.js
+test/model/GetTemplateLibraryItems200Response.spec.js
 test/model/GetTemplateSchema200Response.spec.js
 test/model/ImportFormBase64.spec.js
 test/model/ImportFormRequest.spec.js
@@ -460,6 +473,11 @@ test/model/KeyFieldParam.spec.js
 test/model/MakeAccessibleBase64.spec.js
 test/model/MakeAccessibleRequest.spec.js
 test/model/MakeAccessibleUrl.spec.js
+test/model/MeasureText200Response.spec.js
+test/model/MeasureText200ResponseMeta.spec.js
+test/model/MeasureText200ResponseResponseInner.spec.js
+test/model/MeasureTextRequest.spec.js
+test/model/MeasureTextRequestTextsInner.spec.js
 test/model/MetadataParam.spec.js
 test/model/OpenEditorRequest.spec.js
 test/model/OpenEditorRequestData.spec.js
